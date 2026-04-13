@@ -18,7 +18,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>17</java.version>
         <spring-boot.version>3.5.5</spring-boot.version>
-        <kafka-clients.version>3.7.0</kafka-clients.version>
+        <kafka-clients.version>3.9.2</kafka-clients.version>
         <sonar.coverage.exclusions>
             **/config/**/*,
             **/KafkaAutoConfiguration*
