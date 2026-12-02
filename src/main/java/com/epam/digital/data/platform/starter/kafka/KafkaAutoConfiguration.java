@@ -21,11 +21,13 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
+import org.springframework.kafka.annotation.EnableKafka;
 
 @Configuration
 @ComponentScan
 @AutoConfigureOrder(Ordered.HIGHEST_PRECEDENCE)
 @ConditionalOnProperty(prefix = "data-platform", name = "kafka.enabled", havingValue = "true",
     matchIfMissing = true)
+@EnableKafka
 public class KafkaAutoConfiguration {
 }

@@ -36,7 +36,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.listener.CommonErrorHandler;
 import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
 import org.springframework.kafka.listener.DefaultErrorHandler;
-import org.springframework.kafka.support.serializer.JsonDeserializer;
+import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
 import org.springframework.util.backoff.ExponentialBackOff;
 
 import java.util.HashMap;
@@ -75,11 +75,11 @@ public class KafkaConsumerConfig {
           ObjectProvider<KafkaTemplate<String, O>> kafkaTemplate,
           CommonErrorHandler errorHandler,
           ObjectProvider<ObservationRegistry> observationRegistry) {
-    ConcurrentKafkaListenerContainerFactory<String, O> factory =
-        new ConcurrentKafkaListenerContainerFactory<>();
+    var factory = new ConcurrentKafkaListenerContainerFactory<String, O>();
     factory.setConsumerFactory(consumerFactory);
     factory.getContainerProperties().setMissingTopicsFatal(false);
     factory.getContainerProperties().setObservationEnabled(true);
+    factory.setConcurrency(kafkaProperties.getConsumer().getConcurrency());
     observationRegistry.ifAvailable(factory.getContainerProperties()::setObservationRegistry);
     Optional.ofNullable(kafkaTemplate.getIfAvailable()).ifPresent(factory::setReplyTemplate);
     factory.setCommonErrorHandler(errorHandler);
@@ -117,7 +117,7 @@ public class KafkaConsumerConfig {
         ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,
         v -> consumerProperties.getValueDeserializer());
     props.computeIfAbsent(
-        JsonDeserializer.TRUSTED_PACKAGES,
+        JacksonJsonDeserializer.TRUSTED_PACKAGES,
         v -> String.join(",", consumerProperties.getTrustedPackages()));
     props.computeIfAbsent(ConsumerConfig.GROUP_ID_CONFIG, v -> consumerProperties.getGroupId());
     props.putAll(SslUtil.createSslConfigs(kafkaProperties.getSsl()));

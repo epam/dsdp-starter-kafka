@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.5</version>
+        <version>4.1.2</version>
     </parent>
 
     <groupId>com.epam.digital.data.platform</groupId>
@@ -16,13 +16,18 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>17</java.version>
-        <spring-boot.version>3.5.5</spring-boot.version>
-        <kafka-clients.version>3.7.0</kafka-clients.version>
+        <java.version>21</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <spring-boot.version>4.1.2</spring-boot.version>
         <sonar.coverage.exclusions>
             **/config/**/*,
             **/KafkaAutoConfiguration*
         </sonar.coverage.exclusions>
+
+        <!-- Explicit dependency versions: unmanaged libraries or newer security fixes. -->
+        <snappy.version>1.1.10.9</snappy.version>
+        <lz4.version>1.11.4</lz4.version>
     </properties>
 
     <dependencyManagement>
@@ -37,11 +42,6 @@
                         <artifactId>spring-boot-starter-logging</artifactId>
                     </exclusion>
                 </exclusions>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.kafka</groupId>
-                <artifactId>kafka-clients</artifactId>
-                <version>${kafka-clients.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -58,6 +58,21 @@
         <dependency>
             <groupId>org.springframework.kafka</groupId>
             <artifactId>spring-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.xerial.snappy</groupId>
+            <artifactId>snappy-java</artifactId>
+            <version>${snappy.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>at.yawk.lz4</groupId>
+            <artifactId>lz4-java</artifactId>
+            <version>${lz4.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
         </dependency>
 
         <dependency>
@@ -90,7 +105,6 @@
             <plugin>
                 <groupId>org.cyclonedx</groupId>
                 <artifactId>cyclonedx-maven-plugin</artifactId>
-                <version>2.7.4</version>
                 <configuration>
                     <outputName>bom-dt</outputName>
                 </configuration>

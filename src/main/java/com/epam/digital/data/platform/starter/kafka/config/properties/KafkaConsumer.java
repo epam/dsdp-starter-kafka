@@ -25,7 +25,9 @@ import java.util.Map;
 import java.util.Objects;
 
 public class KafkaConsumer {
+
   private boolean enabled;
+  private Integer concurrency = 1;
   private Class<?> keyDeserializer = StringDeserializer.class;
   private Class<?> valueDeserializer = StringDeserializer.class;
   private List<String> trustedPackages = new ArrayList<>();
@@ -87,6 +89,14 @@ public class KafkaConsumer {
 
   public void setCustomConfig(Map<String, Object> customConfig) {
     this.customConfig = new HashMap<>(Objects.requireNonNullElseGet(customConfig, HashMap::new));
+  }
+
+  public Integer getConcurrency() {
+    return concurrency;
+  }
+
+  public void setConcurrency(Integer concurrency) {
+    this.concurrency = concurrency;
   }
 
   public static class ErrorHandler {

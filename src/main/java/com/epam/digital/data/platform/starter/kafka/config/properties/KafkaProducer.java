@@ -17,7 +17,7 @@
 package com.epam.digital.data.platform.starter.kafka.config.properties;
 
 import org.apache.kafka.common.serialization.StringSerializer;
-import org.springframework.kafka.support.serializer.JsonSerializer;
+import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +26,7 @@ import java.util.Objects;
 public class KafkaProducer {
   private boolean enabled;
   private Class<?> keySerializer = StringSerializer.class;
-  private Class<?> valueSerializer = JsonSerializer.class;
+  private Class<?> valueSerializer = JacksonJsonSerializer.class;
   private Map<String, Object> customConfig = new HashMap<>();
 
   public boolean isEnabled() {
